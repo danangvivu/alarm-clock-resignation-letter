@@ -21,6 +21,11 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
+    # Read back and verify the written file is exactly the gated entry.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE + "\n", "entry.txt does not match LINE"
+    assert 1 <= len(written.rstrip("\n")) <= 199, "entry.txt out of gate"
 
 
 if __name__ == "__main__":
